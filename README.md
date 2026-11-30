@@ -79,19 +79,14 @@ and three things students can do: build a money cushion, time their next step, a
     <td width="50%"><img src="docs/screenshots/10-end-card.jpg" alt="The end card: a corkboard with one photo per chapter, pinned at that year's yield, and four outcome tiles"><br><b>The end card.</b> Each chapter pinned at its yield: red = real, violet dashes = imagined.</td>
     <td width="50%"><img src="docs/screenshots/11-takeaways.jpg" alt="The main message and three takeaways for students"><br><b>The main message</b> and what students can do.</td>
   </tr>
-</table> Rates are real up to
-October 2026. Leo, his family and every outcome after 2026 are fictional examples. Sound is generated in the
+</table>
+
+Rates are real up to October 2026. Leo, his family and every outcome after 2026 are fictional examples. Sound is generated in the
 browser and can be muted with the speaker button.
-
-### Rate Weather ([`prototype/rate-weather.html`](prototype/rate-weather.html))
-
-Our earlier data prototype, kept as a second page: a scrolling explainer with the yield's history, a domino chain, a
-household and business budget with a rate slider, and the job-market "weather" by industry. Open it at
-`/prototype/rate-weather.html`.
 
 ## Running the code
 
-The site is plain HTML, CSS and JavaScript: no build step and nothing to install. The pages load their data with
+The site is plain HTML, CSS and JavaScript: no build step and nothing to install. The page loads its data with
 `d3.json`, which browsers block for pages opened by double-clicking (`file://`), so serve the folder with any local web
 server. Python 3 has one built in:
 
@@ -101,8 +96,7 @@ cd csc316-final-project
 python -m http.server 8000
 ```
 
-Then open **<http://localhost:8000>** (Leo's Forecast) or <http://localhost:8000/prototype/rate-weather.html>. Stop
-the server with `Ctrl+C`. An internet connection is needed for D3 and the fonts, which load from CDNs. VS Code's Live
+Then open **<http://localhost:8000>**. Stop the server with `Ctrl+C`. An internet connection is needed for D3 and the fonts, which load from CDNs. VS Code's Live
 Server extension works too.
 
 **Optional, for development:**
@@ -134,7 +128,7 @@ Our source data is the original Bloomberg Excel exports in [`prototype/data/raw/
 public series (Bank of Canada, FRED). We loaded all of it into one SQLite database,
 [`prototype/data/project.db`](prototype/data/project.db), because one indexed database is much faster and simpler to
 query than 19 spreadsheets. A script exports
-what the pages show into two JSON files. **Every table, series and field is described in
+what the story shows into one JSON file. **Every table, series and field is described in
 [`prototype/data/README.md`](prototype/data/README.md).**
 
 | Data | Source |
@@ -155,10 +149,10 @@ To rebuild everything from the raw exports:
 ```bash
 pip install -r scripts/requirements.txt
 python scripts/build_db.py prototype/data/raw     # Excel exports + Bank of Canada + FRED -> project.db
-python scripts/export_data.py                    # project.db -> prototype/data/leo.json and weather.json
+python scripts/export_data.py                    # project.db -> prototype/data/leo.json
 ```
 
-Don't edit the JSON files by hand: change the queries in `export_data.py` and rerun it. `export_data.py` also works on
+Don't edit the JSON file by hand: change the queries in `export_data.py` and rerun it. `export_data.py` also works on
 its own, using the database that is already in the repository.
 
 ### Exploratory analysis
@@ -186,16 +180,14 @@ its own, using the database that is already in the repository.
 ```
 index.html                 # Leo's Forecast: the whole story game (HTML, CSS and JavaScript in one file)
 prototype/
-  rate-weather.html        # Rate Weather: the earlier data prototype
   data/
     README.md              # the data dictionary: every table, series and field
     raw/                   # the original Bloomberg Excel exports (our source data), with a README
     project.db             # SQLite database with all project data
     leo.json               # data for index.html      (written by export_data.py)
-    weather.json           # data for rate-weather.html (written by export_data.py)
 scripts/
   build_db.py              # raw exports + Bank of Canada + FRED -> project.db
-  export_data.py           # project.db -> leo.json and weather.json
+  export_data.py           # project.db -> leo.json
   explore.py               # exploratory analysis: the checks behind the story's claims
   requirements.txt         # Python packages for the scripts
 .github/workflows/ci.yml   # runs the linters on pull requests and pushes to main
@@ -230,10 +222,10 @@ it (or `git checkout <commit>`), then serve the folder as above.
 
 | Version | Commit | Date | What it had | Screenshots and code |
 |---------|--------|------|-------------|----------------------|
-| **V1** | [`f2862ae`](https://github.com/zmeulboh/csc316-final-project/tree/f2862aebf11d33b20238303f0f3e2defdcbe5cfa) | Nov 8, 2026 | The SQLite pipeline (`build_db.py`, `export_data.py`; 898 series, 385,674 observations). Leo's Forecast (`index.html`): Leo's life from 2007 to 2030 in illustrated scenes, with the life bar, the dialogue and its DATA lines, the 2020 sketchbook guess and the rate slider with four futures. Plus the Rate Weather data page (the guess, the rollercoaster, the domino chain, the industry city, the budget box), linked from the story's last screen. Documented in Milestone 7 of the process book. | [`docs/v1/`](docs/v1/) · [code (zip)](docs/v1/leos-forecast-v1-code.zip) |
+| **V1** | [`f2862ae`](https://github.com/zmeulboh/csc316-final-project/tree/f2862aebf11d33b20238303f0f3e2defdcbe5cfa) | Nov 8, 2026 | The SQLite pipeline (`build_db.py`, `export_data.py`; 898 series, 385,674 observations). Leo's Forecast (`index.html`): Leo's life from 2007 to 2030 in illustrated scenes, with the life bar, the dialogue and its DATA lines, the 2020 sketchbook guess and the rate slider with four futures. Plus the Rate Weather data page (the guess, the rollercoaster, the domino chain, the industry city, the budget box), linked from the story's last screen. Its views were later reworked into the story's scenes, and the page was removed in the final version. Documented in Milestone 7 of the process book. | [`docs/v1/`](docs/v1/) · [code (zip)](docs/v1/leos-forecast-v1-code.zip) |
 | **V2** | [`b57b53f`](https://github.com/zmeulboh/csc316-final-project/tree/b57b53fbdf29b73eac07d3f842183c430f5250a3) | Nov 14, 2026 | New interactive moments in the story: a roller coaster (2016), the budget pad (2022), the dominoes (2024) and an industry city seen from the CN Tower (2026). | [`docs/v2/`](docs/v2/) · [code (zip)](docs/v2/leos-forecast-v2-code.zip) |
 | **V3** | [`b64ac29`](https://github.com/zmeulboh/csc316-final-project/tree/b64ac29fbc26084631a70ce2e0d59c90e8d7d014) | Nov 27, 2026 | A film look: a colour grade per year, camera moves, page turns between years, generated sound. Grandma's album replaces the roller coaster. The CN Tower view becomes a Toronto map linked to a ranked list. The life bar is clickable. The story ends on a corkboard of polaroids with the main message, takeaways and authors. | [`docs/v3/`](docs/v3/) · [code (zip)](docs/v3/leos-forecast-v3-code.zip) |
-| **Final** | `main` | | V3 plus this documentation: the README, the data dictionary, the exploratory analysis script and the screenshots above. | [`docs/screenshots/`](docs/screenshots/) |
+| **Final** | `main` | | V3 plus this documentation: the README, the data dictionary, the exploratory analysis script and the screenshots above. The Rate Weather page is removed: its views now live inside the story. | [`docs/screenshots/`](docs/screenshots/) |
 
 ## Research
 

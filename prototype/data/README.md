@@ -7,10 +7,9 @@ All the data behind the project, and what every field means.
 | [`raw/`](raw/) | The 19 original Bloomberg Excel exports: our source data, kept for reference ([what each file holds](raw/README.md)) | Bloomberg | `build_db.py` |
 | [`project.db`](project.db) | SQLite database with every series we collected (898 series, about 386,000 observations) | [`scripts/build_db.py`](../../scripts/build_db.py) | the export script; you can query it directly |
 | [`leo.json`](leo.json) | The numbers **Leo's Forecast** shows | [`scripts/export_data.py`](../../scripts/export_data.py) | [`index.html`](../../index.html) |
-| [`weather.json`](weather.json) | The numbers **Rate Weather** shows | [`scripts/export_data.py`](../../scripts/export_data.py) | [`rate-weather.html`](../rate-weather.html) |
 
-The two JSON files are generated from the database. Never edit them by hand: change the query in `export_data.py` and
-run `python scripts/export_data.py` again.
+`leo.json` is generated from the database. Never edit it by hand: change the query in `export_data.py` and run
+`python scripts/export_data.py` again.
 
 **As of:** the newest daily yield is 2026-11-06, the newest job numbers are for October 2026, and the database was
 built on 2026-11-08. The newest month of a daily series is month-to-date.
@@ -60,17 +59,17 @@ WHERE a.series_id = 'USGG10YR' AND b.series_id = 'USGG2YR' ORDER BY a.month;
 
 | `series_id` | Series | Unit | Frequency | Coverage | Source | On the site |
 |-------------|--------|------|-----------|----------|--------|-------------|
-| `USGG10YR` | US 10-year Treasury yield (daily close) | % | daily | 1990-01-02 to 2026-11-06 | Bloomberg | yes, both pages |
+| `USGG10YR` | US 10-year Treasury yield (daily close) | % | daily | 1990-01-02 to 2026-11-06 | Bloomberg | yes |
 | `GS10` | US 10-year Treasury yield, monthly average | % | monthly | 1960-01 to 2026-10 | FRED | yes, before 1990 only |
 | `USGG2YR` | US 2-year Treasury yield (month end) | % | monthly | 1990-01 to 2026-10 | Bloomberg | no (analysis) |
 | `CA5Y` | Government of Canada 5-year bond yield | % | daily | 2001-01-02 to 2026-11-05 | Bank of Canada Valet API (`BD.CDN.5YR.DQ.YLD`) | yes |
 | `CA10Y` | Government of Canada 10-year bond yield | % | daily | 2001-01-02 to 2026-11-05 | Bank of Canada Valet API (`BD.CDN.10YR.DQ.YLD`) | no (analysis) |
-| `NMCMFR30` | US 30-year fixed mortgage rate | % | weekly | 1990-01-04 to 2026-11-05 | Bloomberg | Rate Weather |
+| `NMCMFR30` | US 30-year fixed mortgage rate | % | weekly | 1990-01-04 to 2026-11-05 | Bloomberg | no (analysis) |
 | `NMCMFR15` | US 15-year fixed mortgage rate | % | weekly | 1991-08-29 to 2026-11-05 | Bloomberg | no (analysis) |
-| `MORTGAGE30US` | US 30-year fixed mortgage rate (Freddie Mac) | % | weekly | 1971-04-02 to 2026-11-05 | FRED | Rate Weather (its record high) |
+| `MORTGAGE30US` | US 30-year fixed mortgage rate (Freddie Mac) | % | weekly | 1971-04-02 to 2026-11-05 | FRED | no (analysis) |
 | `USURTOT` | US unemployment rate | % | monthly | 1990-01 to 2026-10 | Bloomberg | no (analysis) |
 | `EHUPCA` | Canada unemployment rate | % | quarterly | 1990 Q1 to 2026 Q3 | Bloomberg | yes |
-| `USREC` | US recession months (NBER dates; 1 = recession) | 0/1 | monthly | 1960-01 to 2026-10 | FRED | Rate Weather |
+| `USREC` | US recession months (NBER dates; 1 = recession) | 0/1 | monthly | 1960-01 to 2026-10 | FRED | no (analysis) |
 | `SPX` | S&P 500 index | index points | daily | 1989-12-29 to 2026-11-06 | Bloomberg | no (analysis) |
 | `CANLEMPL` and 19 more | Canadian jobs, in total and by industry (Labour Force Survey, NAICS) | thousands of jobs | monthly | 1990-01 to 2026-10 | Bloomberg (Statistics Canada LFS) | yes, 9 industries |
 | `NFP T` and 865 more | US payroll jobs, in total and by industry (CES), down to 9 levels deep | thousands of jobs | monthly | 1993-11 to 2026-09 | Bloomberg (BLS CES) | no (analysis) |
@@ -117,19 +116,6 @@ Dates are `YYYY-MM-DD` (days) or `YYYY-MM` (months). Yields and rates are in per
 | `ind.<id>.yr` | number | Jobs 12 months before the newest month |
 | `ind.<id>.dec21` | number | Jobs in December 2021 |
 | `ind.<id>.series` | `[[month, thousands], ...]` | Monthly jobs since January 2019 |
-
-## 3. `weather.json` (Rate Weather)
-
-It has the same `asof`, `us10` and `ind` fields as `leo.json`, plus:
-
-| Field | Type | Meaning |
-|-------|------|---------|
-| `gs10` | `[[month, %], ...]` | The monthly 10-year yield since 1962 (the same as `leo.json`'s `us10Monthly`) |
-| `daily` | `[[date, %], ...]` | Daily 10-year closes for the last 12 months |
-| `rec` | `[month, ...]` | US recession months since 1962 (NBER, via FRED `USREC`) |
-| `boc` | `[[month, %], ...]` | Monthly Government of Canada 5-year yield since 2019 |
-| `mort` | `[[month, %], ...]` | Monthly US 30-year fixed mortgage rate since 2019 (`NMCMFR30`) |
-| `mortPeak` | `{d, v}` | The highest US 30-year mortgage rate on record (Freddie Mac, October 1981) |
 
 ---
 

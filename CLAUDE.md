@@ -49,8 +49,8 @@ is one step; Next, → or Space moves on.
 | End | **Corkboard** | Choose another future / replay | One photo per chapter pinned at its yield; outcome tiles; main message and takeaways; sources; authors |
 
 Rates are real up to October 2026. Leo, his family and every outcome after 2026 are fictional and labelled as such.
-[`prototype/rate-weather.html`](prototype/rate-weather.html) is the earlier data prototype, kept as a second page (no
-longer linked from the story).
+The earlier data prototype (Rate Weather, `prototype/rate-weather.html`) was removed in the final version: its views were
+reworked into the story's scenes. Its code is in the V1–V3 zips under `docs/`.
 
 How the storyboard's six frames map onto the game: hook = the title card and the life bar; history = the album and
 the sketchbook; the chain reaction = the dominoes; the squeeze = the budget pad; not everyone equally = the Toronto
@@ -79,7 +79,7 @@ Data notes:
 
 **Pipeline** (Python 3.10+, `pip install -r scripts/requirements.txt` only needed for `build_db.py`):
 1. `python scripts/build_db.py prototype/data/raw`: rebuilds `project.db`, and downloads the Bank of Canada and FRED series.
-2. `python scripts/export_data.py`: writes `prototype/data/leo.json` (loaded by `index.html`) and `prototype/data/weather.json` (loaded by `rate-weather.html`). Never edit the JSON by hand; change the query and rerun.
+2. `python scripts/export_data.py`: writes `prototype/data/leo.json` (loaded by `index.html`). Never edit the JSON by hand; change the query and rerun.
 3. `python scripts/explore.py`: the exploratory analysis behind the story's claims (data quality, record highs/lows, yield-curve inversions, yields vs unemployment, jobs by industry, the mortgage math). Standard library only.
 
 **Scenario assumptions (the family's mortgage, fictional):** $320,000 borrowed in 2007 ($400k townhouse, 20% down),
@@ -93,7 +93,7 @@ $750,000 in 2017; 25-year amortization, 5-year terms, **Canadian semi-annual com
 - No industry is "immune"; describe industries as *more exposed* or *more sheltered*, based on the data.
 - **Always compute displayed values from the data files** and show the "as of" date or month.
 - Imagined futures are always dashed or violet; fictional people and numbers are labelled as fictional.
-- Sources and authors are on the page (end card; Rate Weather's footer).
+- Sources and authors are on the page (the end card).
 
 Key references: Patrabansh et al. 2014 (yields and mortgage rates); Estrella & Mishkin 1998 (yield curve predicts recessions); Oreopoulos, von Wachter & Heisz 2012 (graduating in a recession: about a 9% earnings loss fading over 8–10 years); Singh, Suda & Zervou 2022 (manufacturing and construction more rate-sensitive); Romer & Romer 2023 (monetary tightening and unemployment); Sarikov & Kuprianov 2020 (rates and corporate bankruptcies).
 

@@ -748,7 +748,7 @@ d3.json('prototype/data/leo.json').then(DATA => {
   ].map(d => { const r = JOBS[d.id], since = 100*(r.now/r.feb22 - 1); return Object.assign(d, {since, gap: since - ALLJ, yr: 100*(r.now/r.yr - 1)}); })
    .sort((a, b) => a.gap - b.gap);
   const EXPOSED = DIST[0], SHELTERED = DIST[DIST.length - 1], MANU = DIST.find(d => d.id === 'man');
-  // where graduates of each program often work (a rough guide, the same mapping as the Rate Weather page)
+  // where graduates of each program often work (a rough guide)
   const MAJORS = [['cs','Computer Sci',['tech','fin']], ['eng','Engineering',['con','man','tech']], ['com','Commerce',['fin','ret']],
                   ['arch','Architecture',['con','fin']], ['life','Life Sci / Nursing',['health','edu']], ['hum','Humanities',['edu','pub']]];
   document.getElementById('pickToday').textContent = `2026 peak ${TODAY.toFixed(2)}%`;
