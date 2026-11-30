@@ -1,11 +1,11 @@
-"""Build prototype/data/project.db (SQLite) from the team's raw data exports.
+"""Build data/project.db (SQLite) from the team's raw data exports.
 
 Usage (from the repo root):
     python scripts/build_db.py <folder with the .xlsx exports>
 
-The raw Bloomberg .xlsx exports are in prototype/data/raw/ (our source data,
+The raw Bloomberg .xlsx exports are in data/raw/ (our source data,
 kept for reference), so the usual call is:
-    python scripts/build_db.py prototype/data/raw
+    python scripts/build_db.py data/raw
 We load them into SQLite because one indexed database is much faster to query
 than 19 spreadsheets. The script also downloads two small public series that the exports
 don't cover:
@@ -34,7 +34,7 @@ import urllib.request
 import openpyxl
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DB = os.path.join(ROOT, "prototype", "data", "project.db")
+DB = os.path.join(ROOT, "data", "project.db")
 
 SCHEMA = """
 CREATE TABLE series(
