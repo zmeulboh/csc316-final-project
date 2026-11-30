@@ -60,7 +60,8 @@ map; what students can do = the end card's takeaways.
 
 **All project data lives in one SQLite database: `prototype/data/project.db`.** Query it; don't hard-code numbers.
 Every table, series and JSON field is described in [`prototype/data/README.md`](prototype/data/README.md). The raw
-Bloomberg `.xlsx` exports are *not* in the repo (the team keeps them in the shared cloud folder).
+Bloomberg `.xlsx` exports (our source data) are kept for reference in `prototype/data/raw/`; we load them into SQLite
+because it is much faster to query.
 
 Key series: `USGG10YR` (daily 10-yr, Bloomberg, 1990→), `GS10` (FRED, monthly, use only before 1990), `USGG2YR`,
 `CA5Y`/`CA10Y` (Bank of Canada Valet, 2001→), `NMCMFR30`/`NMCMFR15`/`MORTGAGE30US`, `USURTOT`, `EHUPCA` (Canada
@@ -77,7 +78,7 @@ Data notes:
 `observations(series_id, date 'YYYY-MM-DD', value)`, `meta(key, value)`, view `monthly(series_id, month 'YYYY-MM', value, n)`.
 
 **Pipeline** (Python 3.10+, `pip install -r scripts/requirements.txt` only needed for `build_db.py`):
-1. `python scripts/build_db.py <folder with the .xlsx exports>`: rebuilds `project.db`, and downloads the Bank of Canada and FRED series.
+1. `python scripts/build_db.py prototype/data/raw`: rebuilds `project.db`, and downloads the Bank of Canada and FRED series.
 2. `python scripts/export_data.py`: writes `prototype/data/leo.json` (loaded by `index.html`) and `prototype/data/weather.json` (loaded by `rate-weather.html`). Never edit the JSON by hand; change the query and rerun.
 3. `python scripts/explore.py`: the exploratory analysis behind the story's claims (data quality, record highs/lows, yield-curve inversions, yields vs unemployment, jobs by industry, the mortgage math). Standard library only.
 

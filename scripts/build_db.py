@@ -3,9 +3,11 @@
 Usage (from the repo root):
     python scripts/build_db.py <folder with the .xlsx exports>
 
-The raw Bloomberg .xlsx exports are NOT kept in the repo (the team keeps them
-in the shared cloud folder). Download them into any folder and pass that
-folder. The script also downloads two small public series that the exports
+The raw Bloomberg .xlsx exports are in prototype/data/raw/ (our source data,
+kept for reference), so the usual call is:
+    python scripts/build_db.py prototype/data/raw
+We load them into SQLite because one indexed database is much faster to query
+than 19 spreadsheets. The script also downloads two small public series that the exports
 don't cover:
   - Bank of Canada 5- and 10-year Government of Canada bond yields (Valet API)
   - US recession months (FRED USREC, NBER dates)

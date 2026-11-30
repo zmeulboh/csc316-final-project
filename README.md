@@ -130,7 +130,10 @@ Everything else (the characters, scenes, camera, page turns, sound) is our own c
 
 ## Data
 
-All the data is in one SQLite database, [`prototype/data/project.db`](prototype/data/project.db). A script exports
+Our source data is the original Bloomberg Excel exports in [`prototype/data/raw/`](prototype/data/raw/), kept for reference, plus a few
+public series (Bank of Canada, FRED). We loaded all of it into one SQLite database,
+[`prototype/data/project.db`](prototype/data/project.db), because one indexed database is much faster and simpler to
+query than 19 spreadsheets. A script exports
 what the pages show into two JSON files. **Every table, series and field is described in
 [`prototype/data/README.md`](prototype/data/README.md).**
 
@@ -147,16 +150,16 @@ Data runs to early November 2026 (jobs to October 2026). Facts that are not seri
 
 ### Rebuilding the data
 
-The raw Bloomberg exports are not in the repository (the team keeps them in a shared folder). To rebuild:
+To rebuild everything from the raw exports:
 
 ```bash
 pip install -r scripts/requirements.txt
-python scripts/build_db.py path/to/xlsx-folder   # Excel exports + Bank of Canada + FRED -> project.db
+python scripts/build_db.py prototype/data/raw     # Excel exports + Bank of Canada + FRED -> project.db
 python scripts/export_data.py                    # project.db -> prototype/data/leo.json and weather.json
 ```
 
-Don't edit the JSON files by hand: change the queries in `export_data.py` and rerun it. Without the raw exports,
-`export_data.py` still works on the database that is already in the repository.
+Don't edit the JSON files by hand: change the queries in `export_data.py` and rerun it. `export_data.py` also works on
+its own, using the database that is already in the repository.
 
 ### Exploratory analysis
 
@@ -186,6 +189,7 @@ prototype/
   rate-weather.html        # Rate Weather: the earlier data prototype
   data/
     README.md              # the data dictionary: every table, series and field
+    raw/                   # the original Bloomberg Excel exports (our source data), with a README
     project.db             # SQLite database with all project data
     leo.json               # data for index.html      (written by export_data.py)
     weather.json           # data for rate-weather.html (written by export_data.py)

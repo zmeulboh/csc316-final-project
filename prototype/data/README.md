@@ -4,6 +4,7 @@ All the data behind the project, and what every field means.
 
 | File | What it is | Made by | Used by |
 |------|------------|---------|---------|
+| [`raw/`](raw/) | The 19 original Bloomberg Excel exports: our source data, kept for reference ([what each file holds](raw/README.md)) | Bloomberg | `build_db.py` |
 | [`project.db`](project.db) | SQLite database with every series we collected (898 series, about 386,000 observations) | [`scripts/build_db.py`](../../scripts/build_db.py) | the export script; you can query it directly |
 | [`leo.json`](leo.json) | The numbers **Leo's Forecast** shows | [`scripts/export_data.py`](../../scripts/export_data.py) | [`index.html`](../../index.html) |
 | [`weather.json`](weather.json) | The numbers **Rate Weather** shows | [`scripts/export_data.py`](../../scripts/export_data.py) | [`rate-weather.html`](../rate-weather.html) |
@@ -138,6 +139,6 @@ It has the same `asof`, `us10` and `ind` fields as `leo.json`, plus:
   and Canada's 5-year mortgage rate in 1981 (CMHC) are quoted on the page with their source, not stored here.
 - **Fictional:** Leo, his family, their budget and mortgage amounts, and everything after October 2026 (the four
   futures are scenarios the reader picks, drawn with dashed lines). The rates they use are real up to October 2026.
-- **Raw exports:** the Bloomberg `.xlsx` exports `project.db` was built from are not in the repository (the team keeps
-  them in a shared folder). `meta.raw_files` lists them. To rebuild the database from them, see the main
-  [README](../../README.md#rebuilding-the-data).
+- **Raw exports:** the Bloomberg `.xlsx` exports `project.db` was built from are in [`raw/`](raw/) (`meta.raw_files` lists
+  the same 19 files). We loaded them into SQLite because one indexed database is much faster to query than the
+  spreadsheets. To rebuild: `python scripts/build_db.py prototype/data/raw`.
