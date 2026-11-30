@@ -3721,7 +3721,7 @@ d3.json('prototype/data/leo.json').then(DATA => {
       rows.append('span').attr('class', 'cl-bar').append('b').attr('class', d => d.gap < 0 ? 'neg' : 'pos')
         .style('left', d => d.gap < 0 ? `${50 - 50*Math.abs(d.gap)/maxGap}%` : '50%').style('width', d => `${50*Math.abs(d.gap)/maxGap}%`);
       rows.append('span').attr('class', d => 'cl-val ' + (d.gap < 0 ? 'neg' : 'pos')).text(d => sg(d.since));
-      legend.append('div').attr('class', 'cl-lf').text('Bars: points behind or ahead of all jobs. Cloud and sunny-patch size on the map show the same gap.');
+      legend.append('div').attr('class', 'cl-lf').text('Bars: how far each industry’s job growth is below or above all jobs (in percentage points). Cloud and sunny-patch size on the map show the same gap.');
 
       // ---- program chips: where graduates of each program usually work (a rough guide)
       chips.append('span').attr('class', 'cl-chips-l').text('Leo’s program?');
@@ -3752,7 +3752,7 @@ d3.json('prototype/data/leo.json').then(DATA => {
         card.append('h3').text(`${d.short} · ${d.hood}`);
         const big = card.append('div').attr('class', 'cl-big');
         big.append('b').attr('class', bad ? 'neg' : 'pos').text(sg(d.since));
-        big.append('span').html(`jobs since Feb 2022<br>${Math.abs(d.gap).toFixed(1)} pts ${bad ? 'behind' : 'ahead of'} all jobs (${sg(ALLJ)})`);
+        big.append('span').html(`jobs since Feb 2022<br>${Math.abs(d.gap).toFixed(1)} percentage points ${bad ? 'below' : 'above'} all Canadian jobs (${sg(ALLJ)})`);   // spelled out: testers asked what “pts” meant
         const cw = 300, ch = 130, s = card.append('svg').attr('viewBox', `0 0 ${cw} ${ch}`).attr('class', 'cl-chart');
         const idx = key => JOBS[key].series.map(([m, v]) => [parseM(m), 100*v/JOBS[key].feb22]);
         const me = idx(d.id), all = idx('all'), x = d3.scaleTime().domain(d3.extent(me, p => p[0])).range([8, cw - 64]);
