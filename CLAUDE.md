@@ -58,9 +58,9 @@ map; what students can do = the end card's takeaways.
 
 ## Data
 
-**All project data lives in one SQLite database: `prototype/data/project.db`.** Query it; don't hard-code numbers.
-Every table, series and JSON field is described in [`prototype/data/README.md`](prototype/data/README.md). The raw
-Bloomberg `.xlsx` exports (our source data) are kept for reference in `prototype/data/raw/`; we load them into SQLite
+**All project data lives in one SQLite database: `data/project.db`.** Query it; don't hard-code numbers.
+Every table, series and JSON field is described in [`data/README.md`](data/README.md). The raw
+Bloomberg `.xlsx` exports (our source data) are kept for reference in `data/raw/`; we load them into SQLite
 because it is much faster to query.
 
 Key series: `USGG10YR` (daily 10-yr, Bloomberg, 1990→), `GS10` (FRED, monthly, use only before 1990), `USGG2YR`,
@@ -78,8 +78,8 @@ Data notes:
 `observations(series_id, date 'YYYY-MM-DD', value)`, `meta(key, value)`, view `monthly(series_id, month 'YYYY-MM', value, n)`.
 
 **Pipeline** (Python 3.10+, `pip install -r scripts/requirements.txt` only needed for `build_db.py`):
-1. `python scripts/build_db.py prototype/data/raw`: rebuilds `project.db`, and downloads the Bank of Canada and FRED series.
-2. `python scripts/export_data.py`: writes `prototype/data/leo.json` (loaded by `index.html`). Never edit the JSON by hand; change the query and rerun.
+1. `python scripts/build_db.py data/raw`: rebuilds `project.db`, and downloads the Bank of Canada and FRED series.
+2. `python scripts/export_data.py`: writes `data/leo.json` (loaded by `index.html`). Never edit the JSON by hand; change the query and rerun.
 3. `python scripts/explore.py`: the exploratory analysis behind the story's claims (data quality, record highs/lows, yield-curve inversions, yields vs unemployment, jobs by industry, the mortgage math). Standard library only.
 
 **Scenario assumptions (the family's mortgage, fictional):** $320,000 borrowed in 2007 ($400k townhouse, 20% down),

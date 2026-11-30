@@ -124,12 +124,12 @@ Everything else (the characters, scenes, camera, page turns, sound) is our own c
 
 ## Data
 
-Our source data is the original Bloomberg Excel exports in [`prototype/data/raw/`](prototype/data/raw/), kept for reference, plus a few
+Our source data is the original Bloomberg Excel exports in [`data/raw/`](data/raw/), kept for reference, plus a few
 public series (Bank of Canada, FRED). We loaded all of it into one SQLite database,
-[`prototype/data/project.db`](prototype/data/project.db), because one indexed database is much faster and simpler to
+[`data/project.db`](data/project.db), because one indexed database is much faster and simpler to
 query than 19 spreadsheets. A script exports
 what the story shows into one JSON file. **Every table, series and field is described in
-[`prototype/data/README.md`](prototype/data/README.md).**
+[`data/README.md`](data/README.md).**
 
 | Data | Source |
 |------|--------|
@@ -148,8 +148,8 @@ To rebuild everything from the raw exports:
 
 ```bash
 pip install -r scripts/requirements.txt
-python scripts/build_db.py prototype/data/raw     # Excel exports + Bank of Canada + FRED -> project.db
-python scripts/export_data.py                    # project.db -> prototype/data/leo.json
+python scripts/build_db.py data/raw    # Excel exports + Bank of Canada + FRED -> project.db
+python scripts/export_data.py          # project.db -> data/leo.json
 ```
 
 Don't edit the JSON file by hand: change the queries in `export_data.py` and rerun it. `export_data.py` also works on
@@ -179,12 +179,11 @@ its own, using the database that is already in the repository.
 
 ```
 index.html                 # Leo's Forecast: the whole story game (HTML, CSS and JavaScript in one file)
-prototype/
-  data/
-    README.md              # the data dictionary: every table, series and field
-    raw/                   # the original Bloomberg Excel exports (our source data), with a README
-    project.db             # SQLite database with all project data
-    leo.json               # data for index.html      (written by export_data.py)
+data/
+  README.md                # the data dictionary: every table, series and field
+  raw/                     # the original Bloomberg Excel exports (our source data), with a README
+  project.db               # SQLite database with all project data
+  leo.json                 # data for index.html      (written by export_data.py)
 scripts/
   build_db.py              # raw exports + Bank of Canada + FRED -> project.db
   export_data.py           # project.db -> leo.json

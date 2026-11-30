@@ -1,7 +1,7 @@
 # Raw data: the Bloomberg exports
 
 These 19 Excel files are our **original source data**, exported from Bloomberg and kept here for reference.
-The site doesn't read them directly. [`scripts/build_db.py`](../../../scripts/build_db.py) reads them all into one
+The site doesn't read them directly. [`scripts/build_db.py`](../../scripts/build_db.py) reads them all into one
 SQLite database, [`../project.db`](../project.db). We use the database because it is much faster and simpler:
 one file, one table of observations with an index, monthly averages ready in a view, and every page's numbers
 come from a short query instead of opening 19 spreadsheets. The fields are described in [`../README.md`](../README.md).
@@ -27,5 +27,5 @@ Five more series are not in these files: `build_db.py` downloads them from publi
 - From the Bank of Canada Valet API: `CA5Y` and `CA10Y`.
 - From FRED: `GS10`, `MORTGAGE30US` and `USREC`.
 
-To rebuild the database from these files: `python scripts/build_db.py prototype/data/raw` (needs `openpyxl`, see
+To rebuild the database from these files: `python scripts/build_db.py data/raw` (needs `openpyxl`, see
 `scripts/requirements.txt`).

@@ -1,10 +1,10 @@
-"""Query prototype/data/project.db and write the data file the story loads with D3.
+"""Query data/project.db and write the data file the story loads with D3.
 
 Usage (from the repo root):
     python scripts/export_data.py
 
 Writes:
-    prototype/data/leo.json  -> loaded by index.html (Leo's Forecast) with d3.json
+    data/leo.json  -> loaded by index.html (Leo's Forecast) with d3.json
 
 Never edit this file by hand: change the queries here and rerun.
 """
@@ -14,8 +14,8 @@ import os
 import sqlite3
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DB = os.path.join(ROOT, "prototype", "data", "project.db")
-OUT = os.path.join(ROOT, "prototype", "data", "leo.json")
+DB = os.path.join(ROOT, "data", "project.db")
+OUT = os.path.join(ROOT, "data", "leo.json")
 
 # Story ids -> Canadian Labour Force Survey industry series (Bloomberg tickers)
 INDUSTRIES = {
@@ -72,7 +72,7 @@ def us10_monthly():
 
 def build():
     """Query everything the story shows; returns the contents of leo.json.
-    Every field is described in prototype/data/README.md."""
+    Every field is described in data/README.md."""
     last = latest("USGG10YR")
     # The 2026 peak: the highest daily close in the last 12 months
     year_ago = (dt.date.fromisoformat(last["d"]) - dt.timedelta(days=366)).isoformat()
@@ -126,7 +126,7 @@ def main():
     c = build()
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(c, f, separators=(",", ":"))
-    print(f"prototype/data/leo.json: {os.path.getsize(OUT) / 1000:.0f} kB")
+    print(f"data/leo.json: {os.path.getsize(OUT) / 1000:.0f} kB")
     print("as of", c["asof"], "| 10y last", c["us10"]["last"], "peak", c["us10"]["peak"], "prev", c["us10"]["prevAbovePeak"])
 
 

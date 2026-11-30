@@ -5,8 +5,8 @@ All the data behind the project, and what every field means.
 | File | What it is | Made by | Used by |
 |------|------------|---------|---------|
 | [`raw/`](raw/) | The 19 original Bloomberg Excel exports: our source data, kept for reference ([what each file holds](raw/README.md)) | Bloomberg | `build_db.py` |
-| [`project.db`](project.db) | SQLite database with every series we collected (898 series, about 386,000 observations) | [`scripts/build_db.py`](../../scripts/build_db.py) | the export script; you can query it directly |
-| [`leo.json`](leo.json) | The numbers **Leo's Forecast** shows | [`scripts/export_data.py`](../../scripts/export_data.py) | [`index.html`](../../index.html) |
+| [`project.db`](project.db) | SQLite database with every series we collected (898 series, about 386,000 observations) | [`scripts/build_db.py`](../scripts/build_db.py) | the export script; you can query it directly |
+| [`leo.json`](leo.json) | The numbers **Leo's Forecast** shows | [`scripts/export_data.py`](../scripts/export_data.py) | [`index.html`](../index.html) |
 
 `leo.json` is generated from the database. Never edit it by hand: change the query in `export_data.py` and run
 `python scripts/export_data.py` again.
@@ -85,7 +85,7 @@ Notes:
   November 1993.
 - Job numbers are national (all of Canada), not Ontario or Toronto.
 - `USURTOT` (US unemployment) has no value for October 2025 in the source export. No other series used here has a
-  missing month ([`scripts/explore.py`](../../scripts/explore.py) checks this).
+  missing month ([`scripts/explore.py`](../scripts/explore.py) checks this).
 
 ---
 
@@ -127,4 +127,4 @@ Dates are `YYYY-MM-DD` (days) or `YYYY-MM` (months). Yields and rates are in per
   futures are scenarios the reader picks, drawn with dashed lines). The rates they use are real up to October 2026.
 - **Raw exports:** the Bloomberg `.xlsx` exports `project.db` was built from are in [`raw/`](raw/) (`meta.raw_files` lists
   the same 19 files). We loaded them into SQLite because one indexed database is much faster to query than the
-  spreadsheets. To rebuild: `python scripts/build_db.py prototype/data/raw`.
+  spreadsheets. To rebuild: `python scripts/build_db.py data/raw`.

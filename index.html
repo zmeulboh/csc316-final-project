@@ -678,8 +678,8 @@ a.btn{text-decoration:none;display:inline-block}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
-// Leo's Forecast: everything below runs once the data has loaded. The data file is written from prototype/data/project.db by scripts/export_data.py
-// (its fields are described in prototype/data/README.md). Browsers only allow loading it when the page is served (python -m http.server, see README.md).
+// Leo's Forecast: everything below runs once the data has loaded. The data file is written from data/project.db by scripts/export_data.py
+// (its fields are described in data/README.md). Browsers only allow loading it when the page is served (python -m http.server, see README.md).
 //
 // How this script is organised (search for the "/* ===" headers):
 //   DATA (real)        the real numbers from leo.json, and small helpers to format them
@@ -694,7 +694,7 @@ a.btn{text-decoration:none;display:inline-block}
 //                      showing a line (portrait, typing, the DATA card's small chart) and moving through the story
 //   the ending, choice the corkboard end card and the rate slider that picks one of four futures
 //   sound, wiring      generated sound (Web Audio) and the buttons and keys
-d3.json('prototype/data/leo.json').then(DATA => {
+d3.json('data/leo.json').then(DATA => {
   /* ================= DATA (real) ================= */
   const DAY = s => new Date(s+'T12:00:00').toLocaleDateString('en-CA',{month:'long',day:'numeric',year:'numeric'});
   const MONTH = s => new Date(s.slice(0,7)+'-15T12:00:00').toLocaleDateString('en-CA',{month:'long',year:'numeric'});
@@ -5827,7 +5827,7 @@ d3.json('prototype/data/leo.json').then(DATA => {
   fitScene(); renderScene(OPENING); measureBox(); fitScene();
 }, err => {   // only a failed download lands here
   console.error(err);
-  document.body.insertAdjacentHTML('afterbegin', '<p style="position:fixed;left:16px;right:16px;top:16px;z-index:99;margin:0;padding:14px 18px;border-radius:10px;background:#fff3cd;color:#5c4400;border:2px solid #e0a800;font:600 15px/1.45 system-ui,sans-serif">Could not load prototype/data/leo.json. Run the project through a local web server (see README.md) instead of opening the file directly.</p>');
+  document.body.insertAdjacentHTML('afterbegin', '<p style="position:fixed;left:16px;right:16px;top:16px;z-index:99;margin:0;padding:14px 18px;border-radius:10px;background:#fff3cd;color:#5c4400;border:2px solid #e0a800;font:600 15px/1.45 system-ui,sans-serif">Could not load data/leo.json. Run the project through a local web server (see README.md) instead of opening the file directly.</p>');
 });
 </script>
 </body>

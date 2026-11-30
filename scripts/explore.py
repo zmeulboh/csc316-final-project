@@ -1,4 +1,4 @@
-"""Exploratory data analysis: the checks behind the story's claims, run on prototype/data/project.db.
+"""Exploratory data analysis: the checks behind the story's claims, run on data/project.db.
 
 Usage (from the repo root):
     python scripts/explore.py
@@ -15,7 +15,7 @@ import sqlite3
 from statistics import correlation, mean
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-con = sqlite3.connect(os.path.join(ROOT, "prototype", "data", "project.db"))
+con = sqlite3.connect(os.path.join(ROOT, "data", "project.db"))
 
 
 def q(sql, *args):
