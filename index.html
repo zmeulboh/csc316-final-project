@@ -398,7 +398,10 @@ a.btn{text-decoration:none;display:inline-block}
 @media (prefers-reduced-motion:reduce){ .cork-svg .pol > g,.cork-svg .pin,.cork-svg .thread,.cork-svg .futline,.tile,.takeaway,.trackwrap.pop{animation:none} }
 @media (max-height:600px){
   #line{min-height:2.6em;font-size:1rem}
-  .box{padding:20px 16px 10px}
+  /* short windows (e.g. a laptop at 150% display scaling): tighter padding, but keep the left gap for the portrait */
+  .box{padding-top:20px;padding-right:16px;padding-bottom:10px}
+  /* with the DATA chart showing, keep Back/Next below the chart's date labels */
+  .box.has-spark #line{min-height:3.5em}
   .card h1{font-size:1.9rem}
 }
 @media (max-width:720px){
